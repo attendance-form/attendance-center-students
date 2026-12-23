@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#04060E" />
+  <title>AVENTRO Attendance Center</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-cyan" aria-hidden="true"></div>
+  <div class="ambient ambient-violet" aria-hidden="true"></div>
+  <div class="ambient ambient-magenta" aria-hidden="true"></div>
+
+  <main class="shell">
+    <header id="company_header" class="company-header hidden">
+      <div id="logo_badge" class="logo-badge">
+        <span id="logo_monogram" class="logo-monogram">AV</span>
+      </div>
+      <div id="company_name" class="company-name">AVENTRO</div>
+      <div class="company-sub">Attendance Center</div>
+    </header>
+
+    <section id="main_card" class="card" aria-live="polite">
+      <div id="watermark" class="watermark" aria-hidden="true"></div>
+
+      <div class="card-content">
+        <!-- Loading state -->
+        <div id="loading_panel" class="state-panel">
+          <div class="step-pill">Verifying Link</div>
+          <h1>Loading Attendance Form</h1>
+          <p class="meta">Please wait while we validate your attendance link.</p>
+          <div class="spinner-wrap" aria-hidden="true">
+            <div class="spinner"></div>
+          </div>
+        </div>
+
+        <!-- Invalid / Unavailable / Expired / Closed state -->
+        <div id="unavailable_panel" class="hidden">
+          <div class="step-pill step-pill-error">Unavailable</div>
+          <h1 id="unavailable_title">Attendance Link Unavailable</h1>
+          <div id="unavailable_meta" class="meta hidden"></div>
+          <div id="unavailable_reason" class="status err" role="alert"></div>
+        </div>
+
+        <!-- Step 1: Verify Student ID only -->
+        <div id="step1_panel" class="hidden">
+          <div class="step-pill">Step 1 of 2 &bull; Verify ID</div>
+          <h1>Enter Your Student ID</h1>
+          <div id="step1_meta" class="meta"></div>
+
+          <label for="student_id_input">Student ID (Max 20 Characters)</label>
+          <input
+            id="student_id_input"
+            class="id-input"
+            type="text"
+            maxlength="20"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="Type your registered Student ID"
+          />
+          <div id="step1_error" class="status err hidden" role="alert"></div>
+          <button id="confirm_btn" type="button" class="btn">CONFIRM</button>
+        </div>
+
+        <!-- Step 2: Locked verified details + Submit -->
+        <form id="step2_form" class="hidden" novalidate>
+          <div class="step-pill">Step 2 of 2 &bull; Confirm &amp; Submit</div>
+          <h1>Attendance Details</h1>
+          <div id="step2_meta" class="meta"></div>
+
+          <input type="hidden" id="hidden_student_id" name="student_id" value="" />
+          <input type="hidden" id="hidden_team_leader_id" name="team_leader_id" value="" />
+          <input type="hidden" id="hidden_trainer_id" name="trainer_id" value="" />
+
+          <div class="readonly-grid">
+            <label for="ro_company">Company Name</label>
+            <input id="ro_company" type="text" readonly />
+
+            <label for="ro_student_name">Student Name</label>
+            <input id="ro_student_name" type="text" readonly />
+
+            <label for="ro_student_id">Student ID</label>
+            <input id="ro_student_id" type="text" readonly />
+
+            <label for="ro_class_number">Class Number</label>
+            <input id="ro_class_number" type="text" readonly />
+
+            <label for="leader_select">Team Leader Name</label>
+            <input id="ro_leader_name" type="text" readonly class="hidden" />
+            <select id="leader_select" class="hidden">
+              <option value="">Select Team Leader</option>
+            </select>
+            <div id="leader_lock_note" class="lock-note hidden">Locked</div>
+
+            <label for="trainer_select">Trainer Name</label>
+            <input id="ro_trainer_name" type="text" readonly class="hidden" />
+            <select id="trainer_select" class="hidden" disabled>
+              <option value="">Select Team Leader first</option>
+            </select>
+            <div id="trainer_lock_note" class="lock-note hidden">Locked</div>
+          </div>
+
+          <div id="step2_error" class="status err hidden" role="alert"></div>
+          <button id="submit_btn" type="submit" class="btn">SUBMIT</button>
+          <button id="change_id_btn" type="button" class="btn-secondary">Change Student ID</button>
+        </form>
+
+        <!-- Success state -->
+        <div id="success_panel" class="hidden">
+          <div class="success-icon" aria-hidden="true">&#10003;</div>
+          <div id="success_message" class="success-only">আপনার রেজাল্ট সাবমিট হয়েছে</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
